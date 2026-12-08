@@ -1,0 +1,37 @@
+<div class="login-container">
+
+  <mat-card class="login-card">
+
+    <div class="login-brand">
+      <mat-icon>shield</mat-icon>
+      <h1>IAM Console</h1>
+      <p>Identity & Access Management</p>
+    </div>
+
+    <mat-card-content>
+
+      <h2>Bem-vindo</h2>
+
+      <p class="login-description">
+        Autentique-se para acessar o sistema de gerenciamento de identidades e acessos.
+      </p>
+
+      <button mat-flat-button class="login-button" (click)="auth.login()">
+        <mat-icon>login</mat-icon>
+        Entrar
+      </button>
+
+      <div class="security-info">
+        <mat-icon>verified_user</mat-icon>
+        <span>Autenticação segura com MFA</span>
+      </div>
+
+    </mat-card-content>
+
+  </mat-card>
+
+  <footer class="login-footer">
+    IAM Console | Identity Security
+  </footer>
+
+</div>

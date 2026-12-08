@@ -48,9 +48,27 @@
 
       <span class="spacer"></span>
 
+      @if (auth.isAuthenticated()) {
+
+      <span class="username">{{ auth.getUsername() }}</span>
+
       <button mat-icon-button routerLink="/perfil" aria-label="Meu perfil">
         <mat-icon>account_circle</mat-icon>
       </button>
+
+      <button mat-button (click)="auth.logout()">
+        <mat-icon>logout</mat-icon>
+        Sair
+      </button>
+
+      } @else {
+
+      <button mat-button (click)="auth.login()">
+        <mat-icon>login</mat-icon>
+        Entrar
+      </button>
+
+      }
     </mat-toolbar>
 
     <main class="content">
