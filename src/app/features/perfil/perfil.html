@@ -1,1 +1,54 @@
-<p>perfil works!</p>
+<section class="perfil">
+  <h1>Meu perfil</h1>
+
+  @if (carregando()) {
+  <div class="carregamento" role="status">
+    <mat-spinner [diameter]="32"></mat-spinner>
+    <span>Carregando perfil...</span>
+  </div>
+  } @else if (usuario(); as dados) {
+  <mat-card appearance="outlined">
+    <mat-card-content>
+      <dl class="dados-perfil">
+        <div>
+          <dt>Nome</dt>
+          <dd>{{ dados.nome }}</dd>
+        </div>
+
+        <div>
+          <dt>E-mail</dt>
+          <dd>{{ dados.email }}</dd>
+        </div>
+
+        <div>
+          <dt>Role</dt>
+          <dd>{{ dados.role }}</dd>
+        </div>
+
+        <div>
+          <dt>Status da identidade</dt>
+          <dd>
+              <span
+                class="status"
+                [class.status-ativo]="dados.status === 'ATIVO'"
+                [class.status-bloqueado]="dados.status === 'BLOQUEADO'"
+                [class.status-pendente]="dados.status === 'PENDENTE'">
+                {{ dados.status }}
+              </span>
+          </dd>
+        </div>
+      </dl>
+    </mat-card-content>
+  </mat-card>
+  } @else {
+  <mat-card appearance="outlined">
+    <mat-card-content class="erro" role="alert">
+      <p>{{ erro() }}</p>
+
+      <button mat-stroked-button (click)="carregarPerfil()">
+        Tentar novamente
+      </button>
+    </mat-card-content>
+  </mat-card>
+  }
+</section>

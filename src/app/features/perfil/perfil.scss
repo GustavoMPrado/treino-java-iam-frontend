@@ -1,0 +1,76 @@
+:host {
+  display: block;
+}
+
+.perfil {
+  max-width: 760px;
+  width: 100%;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.dados-perfil {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin: 0;
+  padding: 16px 8px;
+}
+
+dt {
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-ativo {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-bloqueado {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-pendente {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.carregamento {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 32px 0;
+}
+
+.erro {
+  padding: 24px;
+}
+
+@media (max-width: 600px) {
+  .dados-perfil {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
